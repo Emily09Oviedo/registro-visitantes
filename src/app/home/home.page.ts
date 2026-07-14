@@ -1,12 +1,25 @@
 import { Component } from '@angular/core';
-import { IonHeader, IonToolbar, IonTitle, IonContent } from '@ionic/angular/standalone';
+import { FirebaseService } from '../firebase.service';
+import { FormsModule } from '@angular/forms';
+import { IonicModule } from '@ionic/angular';
 
 @Component({
   selector: 'app-home',
   templateUrl: 'home.page.html',
   styleUrls: ['home.page.scss'],
-  imports: [IonHeader, IonToolbar, IonTitle, IonContent],
+  standalone: true,
+  imports: [IonicModule, FormsModule]
 })
 export class HomePage {
-  constructor() {}
+
+  nombre: string = '';
+  correo: string = '';
+
+  constructor(private firebaseService: FirebaseService) {}
+
+  guardar() {
+    this.firebaseService.guardarVisitante(this.nombre, this.correo);
+    this.nombre = '';
+    this.correo = '';
+  }
 }
